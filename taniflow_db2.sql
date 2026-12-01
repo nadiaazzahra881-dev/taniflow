@@ -121,16 +121,19 @@ FOREIGN KEY (produk_id_produk)
     REFERENCES produk(id_produk)
 );
 
--- 1. ADMIN
-INSERT INTO admin
-(id_admin, no_telepon, password, nama_admin)
+INSERT INTO pengajuan_panen
+(id_pengajuan, tanggal_pengajuan, status_pengajuan,
+ catatan, petani_id_petani, admin_id_admin)
 VALUES
-(1, '085733509529', 'admin1', 'Nadia Azzahra'),
-(2, '089516057776', 'admin2', 'Azzahra Baqiyatush Shaliha'),
-(3, '082132616767', 'admin3', 'Muhammad Fashlul Islam');
+(1, '2026-11-01', 'Disetujui', 'Pengajuan panen bayam', 1, 1),
+(2, '2026-11-02', 'Diterima', 'Pengajuan panen kangkung', 2, 1),
+(3, '2026-11-03', 'Disetujui', 'Pengajuan panen tomat', 3, 2),
+(4, '2026-11-04', 'Diterima', 'Pengajuan panen wortel', 4, 2),
+(5, '2026-11-05', 'Menunggu', 'Pengajuan panen cabai merah', 5, 1),
+(6, '2026-11-06', 'Disetujui', 'Pengajuan panen kentang', 6, 3),
+(7, '2026-11-07', 'Diterima', 'Pengajuan panen singkong', 7, 3),
+(8, '2026-11-08', 'Ditolak', 'Kualitas hasil panen belum sesuai', 8, 1);
 
-
--- 2. PETANI
 INSERT INTO petani
 (id_petani, nama_petani, no_telepon, nama_jalan, nomor_rumah,
 rt, rw, kelurahan, kecamatan, kota, kode_pos, password)
@@ -144,8 +147,6 @@ VALUES
 (7, 'Joko Susilo', '081234561007', 'Jl. Mangga', '09', '001', '001', 'Tanjungrejo', 'Wuluhan', 'Jember', '68162', 'petani007'),
 (8, 'Dewi Anggraini', '081234561008', 'Jl. Pepaya', '14', '002', '002', 'Kesilir', 'Wuluhan', 'Jember', '68162', 'petani008');
 
-
--- 3. PEMBELI
 INSERT INTO pembeli
 (id_pembeli, nama_pembeli, no_telepon, password)
 VALUES
@@ -158,19 +159,13 @@ VALUES
 (7, 'Rudi Hartono', '081234562007', 'pembeli007'),
 (8, 'Nadia Permata', '081234562008', 'pembeli008');
 
-
--- 4. KATEGORI PRODUK
-INSERT INTO kategori_produk
-(id_kategori, nama_kategori, deskripsi)
+INSERT INTO admin
+(id_admin, no_telepon, password, nama_admin)
 VALUES
-(1, 'Sayuran', 'Produk hasil panen berupa sayuran'),
-(2, 'Buah-buahan', 'Produk hasil panen berupa buah'),
-(3, 'Umbi-umbian', 'Produk hasil panen berupa umbi'),
-(4, 'Biji-bijian', 'Produk hasil panen berupa biji-bijian'),
-(5, 'Rempah-rempah', 'Produk hasil panen berupa rempah');
+(1, '085733509529', 'admin1', 'Nadia Azzahra'),
+(2, '089516057776', 'admin2', 'Azzahra Baqiyatush Shaliha'),
+(3, '082132616767', 'admin3', 'Muhammad Fashlul Islam');
 
-
--- 5. PRODUK
 INSERT INTO produk
 (id_produk, nama_produk, satuan, harga_jual, stok, admin_id_admin, kategori_produk_id_kategori)
 VALUES
@@ -181,41 +176,24 @@ VALUES
 (5, 'Tomat', 'Kg', 8000, 90, 2, 1),
 (6, 'Cabai Merah', 'Kg', 30000, 50, 2, 1),
 (7, 'Kentang', 'Kg', 14000, 100, 3, 3),
-(8, 'Singkong', 'Kg', 5000, 110, 3, 3);
+(8, 'Singkong', 'Kg', 5000, 110, 3, 3;
 
-
--- 6. PENGAJUAN PANEN
-INSERT INTO pengajuan_panen
-(id_pengajuan, tanggal_pengajuan, status_pengajuan,
-catatan, petani_id_petani, admin_id_admin)
-VALUES
-(1, '2026-11-01', 'Disetujui', 'Pengajuan panen bayam', 1, 1),
-(2, '2026-11-02', 'Diterima', 'Pengajuan panen kangkung', 2, 1),
-(3, '2026-11-03', 'Disetujui', 'Pengajuan panen tomat', 3, 2),
-(4, '2026-11-04', 'Diterima', 'Pengajuan panen wortel', 4, 2),
-(5, '2026-11-05', 'Menunggu', 'Pengajuan panen cabai merah', 5, 1),
-(6, '2026-11-06', 'Disetujui', 'Pengajuan panen kentang', 6, 3),
-(7, '2026-11-07', 'Diterima', 'Pengajuan panen singkong', 7, 3),
-(8, '2026-11-08', 'Ditolak', 'Kualitas hasil panen belum sesuai', 8, 1);
-
-
--- 7. HASIL PANEN
 INSERT INTO hasil_panen
 (id_hasil, tanggal_penerimaan, jumlah_panen, harga_beli,
-produk_id_produk, pengajuan_panen_id_pengajuan)
+ produk_id_produk, pengajuan_panen_id_pengajuan)
 VALUES
 (1, '2026-11-03', 48, 2000, 1, 1),
 (2, '2026-11-04', 40, 1500, 2, 2),
 (3, '2026-11-05', 58, 6000, 5, 3),
 (4, '2026-11-06', 35, 7500, 4, 4),
 (5, '2026-11-08', 68, 10000, 7, 6),
-(6, '2026-11-09', 54, 3500, 8, 7);
+(6, '2026-11-09', 54, 3500, 8, 7),
+(7, '2026-11-11', 38, 8000, 3, 5),
+(8, '2026-11-12', 25, 6000, 6, 8);
 
-
--- 8. TRANSAKSI
 INSERT INTO transaksi
 (id_transaksi, tanggal_transaksi, total_harga, pembeli_id_pembeli,
-tanggal_pembayaran, metode_pembayaran, status_pembayaran, admin_id_admin)
+ tanggal_pembayaran, metode_pembayaran, status_pembayaran, admin_id_admin)
 VALUES
 (1, '2026-11-05', 15000, 1, '2026-11-05', 'Tunai', 'Sudah Dibayar', 1),
 (2, '2026-11-06', 20000, 2, '2026-11-06', 'Transfer', 'Sudah Dibayar', 1),
@@ -227,7 +205,6 @@ VALUES
 (8, '2026-11-12', 18000, 8, '2026-11-12', 'Tunai', 'Sudah Dibayar', 1);
 
 
--- 9. DETAIL TRANSAKSI
 INSERT INTO detail_transaksi
 (id_detail, jumlah, harga_satuan, transaksi_id_transaksi, produk_id_produk)
 VALUES
@@ -237,24 +214,22 @@ VALUES
 (4, 2, 10000, 4, 4),
 (5, 1, 8000, 4, 5),
 (6, 3, 12000, 5, 7),
-(7, 2, 7000, 6, 3),
+(7, 2, 7000, 6, 8),
 (8, 1, 25000, 7, 6),
-(9, 1, 18000, 8, 5);
+(9, 1, 18000, 8, 2),
+(10, 1, 30000, 5, 6),
+(11, 1, 20000, 3, 5),
+(12, 1, 12000, 2, 4),
+(13, 1, 3000, 1, 1);
 
-SELECT * FROM hasil_panen;
-TRUNCATE TABLE petani RESTART IDENTITY CASCADE;
-SELECT * FROM petani WHERE id_petani = 1;
+INSERT INTO kategori_produk
+(id_kategori, nama_kategori, deskripsi)
+VALUES
+(1, 'Sayuran', 'Produk hasil panen berupa sayuran'),
+(2, 'Buah-buahan', 'Produk hasil panen berupa buah'),
+(3, 'Umbi-umbian', 'Produk hasil panen berupa umbi'),
+(4, 'Biji-bijian', 'Produk hasil panen berupa biji-bijian'),
+(5, 'Rempah-rempah', 'Produk hasil panen berupa rempah');
 
-SELECT * FROM petani;
+SELECT * FROM produk;
 
-TRUNCATE TABLE
-detail_transaksi,
-transaksi,
-hasil_panen,
-pengajuan_panen,
-produk,
-kategori_produk,
-pembeli,
-petani,
-admin
-RESTART IDENTITY CASCADE;
